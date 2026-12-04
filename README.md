@@ -41,6 +41,9 @@ The rarity, crafting currency, and passive-tree ideas come from **Path of Exile*
 2. Download the JAR from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/rngtech) and put it in the `mods` folder of the client and the server.
 3. Follow [Getting Started](https://c-pettersson.github.io/rngtech/getting-started/) on the player wiki.
 
+> [!NOTE]
+> **RNGTech 2.0 is out.** It adds the machine passive tree and ascendancies, Unique items, Corruption, the Phase Array, jewels, Work Orders, and the heat model. Coming from 1.2.0? Back up your world and read the [2.0.0 release notes](https://github.com/C-Pettersson/rngtech/releases/tag/v2.0.0) before you update.
+
 RNGTech is in active development. Back up your worlds before updating.
 
 **Optional integrations:** [JEI](https://www.curseforge.com/minecraft/mc-mods/jei) (recipes and Gear lookup), [Jade](https://www.curseforge.com/minecraft/mc-mods/jade) (machine overlays), [GuideME](https://www.curseforge.com/minecraft/mc-mods/guideme) (the wiki as an in-game guide), [AE2](https://www.curseforge.com/minecraft/mc-mods/applied-energistics-2) and [Refined Storage](https://www.curseforge.com/minecraft/mc-mods/refined-storage) (network bridges over Universal Cable). Pack authors can add the [FTB Quests extra](extras/ftbquests/README.md).
