@@ -1,4 +1,4 @@
-![A row of RNGTech machines](https://media.forgecdn.net/attachments/1709/665/overview-png.png)
+![RNGTech machines at work in a base](https://media.forgecdn.net/attachments/2331/734/machine-hall-png.png)
 
 # Minecraft + Machines + ARPG
 
@@ -10,13 +10,13 @@ RNGTech is a tech mod for Minecraft 1.21.1 on NeoForge where every machine you c
 
 Machines, Gear parts, Battery Cells, tool parts, and companions come out of the crafting grid Unidentified. Identify one to see its rarity and its tiered prefixes and suffixes. A Magic furnace might come out as a *Hellish Iron Furnace Chassis of Smelting*.
 
-![Rolled stats on a Tungstensteel Furnace](https://media.forgecdn.net/attachments/1709/666/tungstensteel-furnace_stats-png.png)
+![Rolled stats on a Searing Copper Furnace Chassis](https://media.forgecdn.net/attachments/2331/832/furnace-stats-png.png)
 
 ## Machines are built from parts
 
 The chassis is the block you place. It sets base stats and caps how advanced its Gear can be. The Gear inside does the real work: the Crush Head decides how hard an ore a Crusher can break, and the Heat Core decides how hot a Furnace gets. Each part rolls its own rarity and affixes, separate from the chassis. When you craft a better part, swap it in. The machine keeps its own rolls and its Mastery progress.
 
-![Gear slots in the Metal Press](https://media.forgecdn.net/attachments/1709/663/metal-press_gear-png.png)
+![Gear slots in a Metal Press](https://media.forgecdn.net/attachments/2331/833/metal-press-gear-png.png)
 
 ## Crafting has a budget
 
@@ -24,27 +24,35 @@ Each item also rolls Refinement Potential (RP). At the Affix Forge, single-purpo
 
 At the endgame, the [Phase Array](https://c-pettersson.github.io/rngtech/phase-array/) lets you choose instead of roll. Build a line of Coils from its Cradle, then raise, remove, add, or swap one affix of your choice. Each pulse costs FE and adds strain, and the deeper operations spend Glyphs that no recipe makes.
 
-![The Affix Forge](https://media.forgecdn.net/attachments/1709/662/affix-forge-png.png)
+![The Affix Forge](https://media.forgecdn.net/attachments/2331/834/affix-forge-png.png)
 
 ## Uniques and Corruption
 
 Uniques are Gear parts and Battery Cells you find in structure chests, never craft. Each has a signature effect no normal part has and a drawback you can see, and every copy rolls its own values inside fixed ranges. A Volatile Catalyst corrupts a finished item: it may gain a bonus implicit, reroll or warp its affixes past their normal range, or pick up a penalty. Either way, the item can never be refined again.
 
+![An unidentified Unique Battery Cell](https://media.forgecdn.net/attachments/2331/835/unique-anode-png.png)
+
+![A Blessed Corrupted Crush Head](https://media.forgecdn.net/attachments/2331/836/corrupted-blessed-png.png)
+
 ## Machines level up
 
 Crushers, Furnaces, Alloy Furnaces, Metal Presses, Resonance Calibrators, Melters, and the Forestry Companion earn XP from their work, and harder jobs pay more. Points go into a shared 1,368-node passive tree. Keystones ask for a trade: Steady State gives 50% more Stability for 15% less Processing Speed. Ascendancy Seals unlock a specialization tree for each machine family, and a build code copies a finished tree to the next machine. A Soul Transfer moves a machine's whole Mastery to its upgrade, and Dormant Machines found in the world hold souls of their own.
 
-![The Machine Mastery tree](https://media.forgecdn.net/attachments/1733/353/passive-tree-rngtech-png.png)
+![The Machine Mastery tree](https://media.forgecdn.net/attachments/2331/738/passive-tree-png.png)
 
 ## Work Orders
 
 A Dispatch Terminal lists jobs for your processing machines, each on a Job Chip that shows its machine, tier, stage, conditions, and reward before you take it. Load the chip, finish the job, and redeem it. Work Orders give a maxed machine new goals, and the rarest rewards come only from them. [Work Orders on the wiki](https://c-pettersson.github.io/rngtech/work-orders/)
 
+![The Dispatch Terminal](https://media.forgecdn.net/attachments/2331/837/dispatch-terminal-png.png)
+
+![A Job Chip and its conditions](https://media.forgecdn.net/attachments/2331/838/job-chip-png.png)
+
 ## One cable for everything
 
 Universal Cable is cheap, with 12 per craft, and carries power, fluids, and items. The connector next to each machine decides what moves and how fast. To upgrade a network, you swap connector modules and leave the cable alone. With AE2 or Refined Storage installed, a network connector can also carry their networks over the same cable.
 
-![A Universal Connector](https://media.forgecdn.net/attachments/1709/668/universal_connector_item-png.png)
+![The Item tab of a Universal Connector](https://media.forgecdn.net/attachments/2331/840/universal-connector-item-png.png)
 
 ## More to build
 
@@ -54,7 +62,9 @@ Universal Cable is cheap, with 12 per craft, and carries power, fluids, and item
 - A Miner's Companion that deletes cobblestone and other junk as you mine, pulls in drops, and lights the area around you.
 - A Forestry Companion cart that plants and harvests trees along a rail line.
 
-![A modular hammer at the Tool Bench](https://media.forgecdn.net/attachments/1709/664/modular_tool_hammer-png.png)
+![Two Bio Generators](https://media.forgecdn.net/attachments/2331/735/bio-generators-png.png)
+
+![A modular Steel Hammer](https://media.forgecdn.net/attachments/2331/842/modular-hammer-png.png)
 
 ## Compatibility
 
