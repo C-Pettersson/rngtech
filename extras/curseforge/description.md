@@ -2,7 +2,7 @@
 
 # Minecraft + Machines + ARPG
 
-RNGTech is a tech mod for Minecraft 1.21.1 on NeoForge where every machine you craft is a loot drop. Each one rolls a rarity and a set of affixes, like gear in Path of Exile or Last Epoch, so two Crushers from the same recipe rarely match. Keep the good rolls, refine them, and level them up as you work through nine material stages, from flint tools to exotic alloys.
+RNGTech is a tech mod for Minecraft 1.21.1 on NeoForge. Every machine you craft rolls a rarity and a set of affixes, like gear in Path of Exile or Last Epoch, so two Crushers from the same recipe rarely match. You keep the good rolls, refine them, and level the machines up through nine material stages, from flint tools to exotic alloys.
 
 > **RNGTech 2.0 is out.** It adds the machine passive tree and ascendancies, Unique items, Corruption, the Phase Array, jewels, Work Orders, and the heat model. Coming from 1.2.0? Back up your world and read the [2.0.0 release notes](https://github.com/C-Pettersson/rngtech/releases/tag/v2.0.0) before you update.
 
@@ -14,21 +14,21 @@ Machines, Gear parts, Battery Cells, tool parts, and companions come out of the 
 
 ## Machines are built from parts
 
-The chassis is the block you place. It sets base stats and caps how advanced its Gear can be. The Gear inside does the real work: the Crush Head decides how hard an ore a Crusher can break, and the Heat Core decides how hot a Furnace gets. Each part rolls its own rarity and affixes, separate from the chassis. When you craft a better part, swap it in. The machine keeps its own rolls and its Mastery progress.
+The chassis is the block you place. It sets base stats and limits how advanced its Gear can be. The Gear inside decides what the machine can do: the Crush Head sets the hardest ore a Crusher can break, and the Heat Core sets how hot a Furnace gets. Each part rolls its own rarity and affixes. When you craft a better part, swap it in. The machine keeps its own rolls and its Mastery.
 
 ![Gear slots in a Metal Press](https://media.forgecdn.net/attachments/2331/833/metal-press-gear-png.png)
 
 ## Crafting has a budget
 
-Each item also rolls Refinement Potential (RP). At the Affix Forge, single-purpose crystals, catalysts, and coils add, upgrade, reroll, or remove affixes, or promote rarity. Every change spends RP. When it runs out, the item is finished.
-
-At the endgame, the [Phase Array](https://c-pettersson.github.io/rngtech/phase-array/) lets you choose instead of roll. Build a line of Coils from its Cradle, then raise, remove, add, or swap one affix of your choice. Each pulse costs FE and adds strain, and the deeper operations spend Glyphs that no recipe makes.
+Each item also rolls Refinement Potential (RP). At the Affix Forge, crystals, catalysts, and coils add, upgrade, reroll, or remove affixes, or promote rarity. Each change spends RP. An item with no RP left can't be refined further.
 
 ![The Affix Forge](https://media.forgecdn.net/attachments/2331/834/affix-forge-png.png)
 
 ## Uniques and Corruption
 
-Uniques are Gear parts and Battery Cells you find in structure chests, never craft. Each has a signature effect no normal part has and a drawback you can see, and every copy rolls its own values inside fixed ranges. A Volatile Catalyst corrupts a finished item: it may gain a bonus implicit, reroll or warp its affixes past their normal range, or pick up a penalty. Either way, the item can never be refined again.
+Uniques are Gear parts and Battery Cells found in structure chests. They have no recipe. Each one has a signature effect and a visible drawback, and every copy rolls its own values within fixed ranges.
+
+A Volatile Catalyst corrupts a finished item. The item may stay unchanged, gain a bonus implicit, have its affixes rerolled or pushed past their normal range, or gain a penalty. A Corrupted item can't be refined again.
 
 ![An unidentified Unique Battery Cell](https://media.forgecdn.net/attachments/2331/835/unique-anode-png.png)
 
@@ -36,13 +36,15 @@ Uniques are Gear parts and Battery Cells you find in structure chests, never cra
 
 ## Machines level up
 
-Crushers, Furnaces, Alloy Furnaces, Metal Presses, Resonance Calibrators, Melters, and the Forestry Companion earn XP from their work, and harder jobs pay more. Points go into a shared 1,368-node passive tree. Keystones ask for a trade: Steady State gives 50% more Stability for 15% less Processing Speed. Ascendancy Seals unlock a specialization tree for each machine family, and a build code copies a finished tree to the next machine. A Soul Transfer moves a machine's whole Mastery to its upgrade, and Dormant Machines found in the world hold souls of their own.
+Crushers, Furnaces, Alloy Furnaces, Metal Presses, Resonance Calibrators, Melters, and the Forestry Companion earn XP from their work. Harder jobs pay more. Points go into a shared 1,368-node passive tree. Keystones trade one stat for another: Steady State gives 50% more Stability and 15% less Processing Speed. Ascendancy Seals unlock a specialization tree for each machine family. A build code copies a finished tree to another machine. A Soul Transfer moves a machine's Mastery to its replacement, and Dormant Machines found in the world hold souls you can transfer.
 
 ![The Machine Mastery tree](https://media.forgecdn.net/attachments/2331/738/passive-tree-png.png)
 
-## Work Orders
+## Endgame
 
-A Dispatch Terminal lists jobs for your processing machines, each on a Job Chip that shows its machine, tier, stage, conditions, and reward before you take it. Load the chip, finish the job, and redeem it. Work Orders give a maxed machine new goals, and the rarest rewards come only from them. [Work Orders on the wiki](https://c-pettersson.github.io/rngtech/work-orders/)
+[Work Orders](https://c-pettersson.github.io/rngtech/work-orders/) give maxed machines new goals. A Dispatch Terminal, built from a Stage 4 Calibrated Logic Component, lists six jobs for your processing machines. Each job comes on a Job Chip that shows the machine, tier, chassis stage, conditions, and reward before you take it. Load the chip into the machine, finish the job, and redeem the chip for currency, Mastery Refunds, Glyphs, jewels, or Uniques. Stage 7 and 8 chassis get jobs that lower stages can't take.
+
+On the [Phase Array](https://c-pettersson.github.io/rngtech/phase-array/), you choose which affix changes. Build a line of Coils from its Cradle, then raise, remove, add, or swap one affix. Each pulse costs FE and adds strain. The deeper operations spend Glyphs, which come from Work Orders.
 
 ![The Dispatch Terminal](https://media.forgecdn.net/attachments/2331/837/dispatch-terminal-png.png)
 
@@ -50,7 +52,7 @@ A Dispatch Terminal lists jobs for your processing machines, each on a Job Chip 
 
 ## One cable for everything
 
-Universal Cable is cheap, with 12 per craft, and carries power, fluids, and items. The connector next to each machine decides what moves and how fast. To upgrade a network, you swap connector modules and leave the cable alone. With AE2 or Refined Storage installed, a network connector can also carry their networks over the same cable.
+Universal Cable carries power, fluids, and items, and one craft makes 12. The connector beside each machine sets what moves and how fast. To upgrade a network, swap the connector modules. The cable stays. With AE2 or Refined Storage installed, a network connector carries their networks over the same cable.
 
 ![The Item tab of a Universal Connector](https://media.forgecdn.net/attachments/2331/840/universal-connector-item-png.png)
 
