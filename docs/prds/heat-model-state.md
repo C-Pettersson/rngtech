@@ -9,7 +9,7 @@ Status: **Implemented** for the 2.0 release. All four slices shipped together wi
 - [x] Survey current heat math on the Furnace, Alloy Furnace, Metal Press, and Melter.
 - [x] Draft the PRD and this state page.
 - [x] Quest path audit.
-- [ ] Resolve the PRD's open questions. Constants have first values; the redstone slider question stays open.
+- [x] Resolve the PRD's open questions. The constants keep their playtested first values, and the redstone slider is deferred past 2.0 (2026-12-04).
 - [x] Slice 1: shared heat engine, new stats, overheat slider, emergent FE, `HeatProgressionChecks`.
 - [x] Slice 2: Heat Core and chassis profiles, affix eligibility. Stored affixes are not rewritten; see the decisions below.
 - [x] Slice 3: passive tree and ascendancy changes.

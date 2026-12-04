@@ -4,8 +4,6 @@
 
 RNGTech is a tech mod for Minecraft 1.21.1 on NeoForge where every machine you craft is a loot drop. Each one rolls a rarity and a set of affixes, like gear in Path of Exile or Last Epoch, so two Crushers from the same recipe rarely match. Keep the good rolls, refine them, and level them up as you work through nine material stages, from flint tools to exotic alloys.
 
-> **2.0 is in alpha.** This page describes 2.0. The passive tree, ascendancies, Unique items, Corruption, the Phase Array, and Work Orders are in the 2.0 alpha files on the Files tab; the default release file is still 1.2.0.
-
 ## Itemization
 
 Machines, Gear parts, Battery Cells, tool parts, and companions come out of the crafting grid Unidentified. Identify one to see its rarity and its tiered prefixes and suffixes. A Magic furnace might come out as a *Hellish Iron Furnace Chassis of Smelting*.

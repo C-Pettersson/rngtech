@@ -8,7 +8,7 @@ Implementation status: Implemented
 
 Release: 2.0
 
-Last updated: 2026-10-18
+Last updated: 2026-12-04
 
 ## Summary
 
@@ -251,5 +251,7 @@ Follows [Machine GUI Design](../reference/machine-gui-design.md).
     - a world saved before the change loads with its machines, affixes, and allocations intact.
 
 ## Open questions
+
+Deferred past 2.0 on 2026-12-04. Every chassis keeps the base Batch Overhead.
 
 - **Batch Overhead by chassis:** whether the Tungstensteel and Exotic Crusher author a lower base, and how much. With the base 25%, an Exotic Crusher at batch 9 drops from 9× to 3× throughput.

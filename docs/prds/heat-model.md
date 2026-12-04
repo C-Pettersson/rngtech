@@ -8,7 +8,7 @@ Implementation status: Implemented
 
 Release: 2.0
 
-Last updated: 2026-10-18
+Last updated: 2026-12-04
 
 ## Summary
 
@@ -361,6 +361,8 @@ Follows [Machine GUI Design](../reference/machine-gui-design.md).
     - a world saved before the change loads with its machines and affixes intact.
 
 ## Open questions
+
+Deferred past 2.0 on 2026-12-04. The slider stays UI only, and the constants keep their playtested first values.
 
 - **Slider on automated lines:** whether a redstone signal should be able to set the slider. The current proposal is UI only.
 - **Wobble and strain constants:** `k_wobble`, `k_cool`, and the strain rates have first values (see [Heat Model State](heat-model-state.md)) and are tuned in the 2.0 playtest. At 100% slider with base Stability, spikes should cross the overheat temperature often enough to matter on Stage 4+ recipes.
