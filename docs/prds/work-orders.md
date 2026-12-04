@@ -2,13 +2,13 @@
 
 > Design requirements, not a release status report. See [Current Implementation](../reference/current-implementation.md) and the [Work Orders](https://c-pettersson.github.io/rngtech/work-orders/) wiki page for current behavior.
 
-PRD status: Draft
+PRD status: Accepted
 
 Implementation status: Implemented
 
-Release: Next 2.0 alpha
+Release: 2.0
 
-Last updated: 2026-10-26
+Last updated: 2026-12-04
 
 ## Summary
 

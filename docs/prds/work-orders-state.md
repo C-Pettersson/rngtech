@@ -2,14 +2,14 @@
 
 Source: [draft design](work-orders.md).
 
-Status: **Implemented**. The PRD is a draft; its open questions were resolved on 2026-10-26, and it targets the next 2.0 alpha. On 2026-10-25, after a first playtest, it was redesigned around a Dispatch Board vendor, readable order items, and an Orders tab on every processing machine. After a second playtest the same day, orders became Job Chips from a Dispatch Terminal, loaded through drive bays. The branch `feature/workplan-machine-065464` has every phase but the deferred UI polish done: Job Chips from a Dispatch Terminal, three drive bays on the Orders tab of all nine eligible machines, templates, conditions and Rush, stat, group, and streak jobs, refinement and corruption, Jade and JEI, and the player wiki page, in-game guide, and FTB Quests chapter. It merged to `main` in #214 (`794e5d01`), the post-merge polish (stat-goal reachability, Hand Feeding on every Instant Process machine, JEI tier and reward text, and machine-weighted Unique rewards) in #215, and the Mirror Catalyst reward in #216. It is playtested. See [Code against the redesign](#code-against-the-redesign).
+Status: **Implemented**. The PRD was accepted on 2026-12-04 for the 2.0 release; its open questions were resolved on 2026-10-26. On 2026-10-25, after a first playtest, it was redesigned around a Dispatch Board vendor, readable order items, and an Orders tab on every processing machine. After a second playtest the same day, orders became Job Chips from a Dispatch Terminal, loaded through drive bays. The branch `feature/workplan-machine-065464` has every phase but the deferred UI polish done: Job Chips from a Dispatch Terminal, three drive bays on the Orders tab of all nine eligible machines, templates, conditions and Rush, stat, group, and streak jobs, refinement and corruption, Jade and JEI, and the player wiki page, in-game guide, and FTB Quests chapter. It merged to `main` in #214 (`794e5d01`), the post-merge polish (stat-goal reachability, Hand Feeding on every Instant Process machine, JEI tier and reward text, and machine-weighted Unique rewards) in #215, and the Mirror Catalyst reward in #216. It is playtested. See [Code against the redesign](#code-against-the-redesign).
 
 ## Scope checklist
 
 - [x] Draft the PRD and this state page.
 - [x] Redesign after the first playtest (2026-10-25).
 - [x] Resolve the PRD's open questions (2026-10-26).
-- [ ] Accept the PRD.
+- [x] Accept the PRD (2026-12-04).
 - [x] Create a feature branch from clean `main`.
 - [x] Order data and storage: readable order item data, the `rngtech:work_orders` machine component with three slots and an active index, drop carry, and round-trip checks.
 - [x] Core loop for the Crusher and Furnace: drive bays to load and unload, activate, switch, and abandon on an Orders tab; progress hooks; the Completed Job Chip; the reward table.

@@ -8,7 +8,7 @@ Status: **Implemented** for the 2.0 release, and playtested. Slice 1 is merged a
 
 - [x] Survey current parallel behavior across the Lead Furnace, Crusher, Metal Press, Melter, and Resonance Calibrator.
 - [x] Draft the PRD and this state page.
-- [ ] Resolve the PRD's open questions.
+- [x] Resolve the PRD's open questions. Batch Overhead by chassis is deferred past 2.0 (2026-12-04).
 - [x] Slice 1: Batch Size, Batch Overhead, shared batch helper, `DENSE_PARALLEL` removal, Single Charge, Calibrator lanes to Batch Size.
 - [x] Slice 2: Lead Furnace shared Heat Core, Furnace and Alloy Furnace batching.
 - [x] Slice 3: Dense Batching, Batch Overhead path, and ascendancy values.
