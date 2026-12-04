@@ -1,4 +1,4 @@
-![RNGTech machines at work in a base](https://media.forgecdn.net/attachments/2331/734/machine-hall-png.png)
+![A production line of RNGTech machines](https://media.forgecdn.net/attachments/2331/871/machine-row-banner-png.png)
 
 # Minecraft + Machines + ARPG
 
