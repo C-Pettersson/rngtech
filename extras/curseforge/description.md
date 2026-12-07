@@ -2,7 +2,7 @@
 
 # Minecraft + Machines + ARPG
 
-RNGTech is a tech mod for Minecraft 1.21.1 on NeoForge. Every machine you craft rolls a rarity and a set of affixes, like gear in Path of Exile or Last Epoch, so two Crushers from the same recipe rarely match. You keep the good rolls, refine them, and level the machines up through nine material stages, from flint tools to exotic alloys.
+RNGTech is a tech mod for Minecraft 1.21.1 on NeoForge. Every machine you craft rolls a rarity and a set of affixes, like items in an ARPG, so two Crushers from the same recipe rarely match. You keep the good rolls, refine them, and level the machines up through nine material stages.
 
 > **RNGTech 2.0 is out.** It adds the machine passive tree and ascendancies, Unique items, Corruption, the Phase Array, jewels, Work Orders, and the heat model. Coming from 1.2.0? Back up your world and read the [2.0.0 release notes](https://github.com/C-Pettersson/rngtech/releases/tag/v2.0.0) before you update.
 
@@ -12,15 +12,23 @@ Machines, Gear parts, Battery Cells, tool parts, and companions come out of the 
 
 ![Rolled stats on a Searing Copper Furnace Chassis](https://media.forgecdn.net/attachments/2331/832/furnace-stats-png.png)
 
-## Machines are built from parts
+## Gear up your machines
 
-The chassis is the block you place. It sets base stats and limits how advanced its Gear can be. The Gear inside decides what the machine can do: the Crush Head sets the hardest ore a Crusher can break, and the Heat Core sets how hot a Furnace gets. Each part rolls its own rarity and affixes. When you craft a better part, swap it in. The machine keeps its own rolls and its Mastery.
+Think of each machine as a character. The chassis is the block you place. It sets base stats and limits how advanced its Gear can be. The Gear you equip decides how far the machine can go: the Crush Head sets the hardest ore a Crusher can break, and the Heat Core sets how hot a Furnace gets. Each part rolls its own rarity and affixes. You can swap Gear at any time. The machine keeps its own rolls and its Mastery.
 
 ![Gear slots in a Metal Press](https://media.forgecdn.net/attachments/2331/833/metal-press-gear-png.png)
 
-## Crafting has a budget
+## Crafting
 
-Each item also rolls Refinement Potential (RP). At the Affix Forge, crystals, catalysts, and coils add, upgrade, reroll, or remove affixes, or promote rarity. Each change spends RP. An item with no RP left can't be refined further.
+Each item also rolls Refinement Potential (RP). At the Affix Forge, currency items change an item. They can:
+
+- Add an affix
+- Upgrade an affix
+- Reroll affixes
+- Remove an affix
+- Promote rarity
+
+Almost every change spends RP. When an item runs out, there is very little you can still do to it.
 
 ![The Affix Forge](https://media.forgecdn.net/attachments/2331/834/affix-forge-png.png)
 
