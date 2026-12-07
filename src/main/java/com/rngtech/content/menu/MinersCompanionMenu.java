@@ -129,18 +129,26 @@ public class MinersCompanionMenu extends AbstractContainerMenu {
         return state().miningLampEnabled();
     }
 
+    /** False for a stripped Companion, which only lets its remaining Gear be taken out. */
+    public boolean working() {
+        return MinersCompanionItem.isWorking(minersCompanionStack());
+    }
+
     public boolean canToggleBlockChew() {
-        return MinersCompanionState.validCrushHead(gearInventory.getStackInSlot(SLOT_CRUSH_HEAD))
+        return working()
+                && MinersCompanionState.validCrushHead(gearInventory.getStackInSlot(SLOT_CRUSH_HEAD))
                 && BatteryCellItem.isBatteryCell(gearInventory.getStackInSlot(SLOT_BATTERY_CELL));
     }
 
     public boolean canToggleMagnet() {
-        return MinersCompanionState.validMagnet(gearInventory.getStackInSlot(SLOT_MAGNET))
+        return working()
+                && MinersCompanionState.validMagnet(gearInventory.getStackInSlot(SLOT_MAGNET))
                 && BatteryCellItem.isBatteryCell(gearInventory.getStackInSlot(SLOT_BATTERY_CELL));
     }
 
     public boolean canToggleMiningLamp() {
-        return MinersCompanionState.validMiningLamp(gearInventory.getStackInSlot(SLOT_MINING_LAMP))
+        return working()
+                && MinersCompanionState.validMiningLamp(gearInventory.getStackInSlot(SLOT_MINING_LAMP))
                 && BatteryCellItem.isBatteryCell(gearInventory.getStackInSlot(SLOT_BATTERY_CELL));
     }
 
@@ -312,6 +320,9 @@ public class MinersCompanionMenu extends AbstractContainerMenu {
 
             @Override
             public boolean isItemValid(int slot, ItemStack stack) {
+                if (!working()) {
+                    return false;
+                }
                 return switch (slot) {
                     case SLOT_CRUSH_HEAD -> MinersCompanionState.validCrushHead(stack);
                     case SLOT_BATTERY_CELL -> BatteryCellItem.isBatteryCell(stack);

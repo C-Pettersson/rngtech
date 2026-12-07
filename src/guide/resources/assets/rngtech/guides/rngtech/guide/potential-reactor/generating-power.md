@@ -15,4 +15,4 @@ A redstone signal pauses the reactor.
 It accepts two kinds of fuel:
 
 - **Salvage fuel**: recycling byproducts listed in the recipe table below. Each has a fixed FE value and needs a minimum Reactor Chamber stage.
-- **Retired gear**: any machine, machine part, or Battery Cell that still has something to pay for: rarity above Normal, at least one rolled prefix or suffix, or unspent Refinement Potential. Unique items are refused, and so are unidentified or already stripped items.
+- **Retired gear**: any machine, machine part, or Battery Cell that still has something to pay for: rarity above Normal, at least one rolled prefix or suffix, or unspent Refinement Potential. Unique items are refused, and so are unidentified or already stripped items. A [Miner's Companion](rngtech:miners-companion.md) is refused while it holds Gear. Remove its Gear first.

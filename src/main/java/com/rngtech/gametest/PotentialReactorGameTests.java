@@ -6,9 +6,12 @@ import com.rngtech.RNGTech;
 import com.rngtech.content.block.BaseMachineBlock;
 import com.rngtech.content.blockentity.PotentialReactorBlockEntity;
 import com.rngtech.content.blockentity.PotentialReactorVisualState;
+import com.rngtech.content.energy.BatteryCellMaterial;
 import com.rngtech.content.energy.ContainmentLiningMaterial;
 import com.rngtech.content.energy.ReactorChamberMaterial;
 import com.rngtech.content.energy.RecoveryFilterMaterial;
+import com.rngtech.content.item.BatteryCellItem;
+import com.rngtech.content.item.MinersCompanionItem;
 import com.rngtech.content.recycling.RecyclingData;
 import com.rngtech.content.registry.ModBlocks;
 import com.rngtech.content.registry.ModDataComponents;
@@ -137,6 +140,29 @@ public final class PotentialReactorGameTests {
             check(replacement.repeatPayoutPercent() == 75, "The replacement should keep the repeat penalty, was " + replacement.repeatPayoutPercent());
             helper.succeed();
         });
+    }
+
+    /** A Miner's Companion is fuel only once its Gear is out, and a stripped one stops working. */
+    @GameTest(template = MachineTestSupport.EMPTY)
+    public static void companionHoldingGearIsRefused(GameTestHelper helper) {
+        PotentialReactorBlockEntity reactor = reactor(helper, ReactorChamberMaterial.IRON);
+        ItemStack companion = new ItemStack(ModItems.MINERS_COMPANION.get());
+        companion.set(ModDataComponents.MACHINE_TRAITS.get(), new MachineTraits(Rarity.RARE, 3, List.of(), List.of()));
+        check(reactor.isKnownReactorFuel(companion), "An empty rolled Companion should be reactor fuel");
+
+        ItemStack cell = new ItemStack(ModItems.batteryCell(BatteryCellMaterial.IRON).get());
+        BatteryCellItem.setEnergy(cell, 100, BatteryCellItem.energyCapacity(cell));
+        MinersCompanionItem.setState(companion, MinersCompanionItem.state(companion)
+                .withBatteryCell(cell)
+                .withMiningLamp(new ItemStack(ModItems.MINING_LAMP.get()))
+                .withMiningLampEnabled(true));
+        check(MinersCompanionItem.isMiningLampEnabledAndReady(companion), "The powered lamp should be lit");
+        check(!reactor.isKnownReactorFuel(companion), "A Companion that holds Gear should be refused");
+
+        ItemStack stripped = RecyclingData.strippedCopy(companion);
+        check(!MinersCompanionItem.isMiningLampEnabledAndReady(stripped), "A stripped Companion should not light its lamp");
+        check(MinersCompanionItem.energyStorage(stripped) == null, "A stripped Companion should not take a charge");
+        helper.succeed();
     }
 
     private static PotentialReactorBlockEntity reactor(GameTestHelper helper, ReactorChamberMaterial chamber) {

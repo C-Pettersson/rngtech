@@ -130,6 +130,11 @@ public record MinersCompanionState(
         return index >= 0 && index < filters.size() ? filters.get(index) : ItemStack.EMPTY;
     }
 
+    /** Whether any Gear slot holds an item; filter entries are ghosts and do not count. */
+    public boolean hasGear() {
+        return !crushHead.isEmpty() || !batteryCell.isEmpty() || !recoveryFilter.isEmpty() || !magnet.isEmpty() || !miningLamp.isEmpty();
+    }
+
     public boolean hasValidGear() {
         return validCrushHead(crushHead) && BatteryCellItem.isBatteryCell(batteryCell);
     }
