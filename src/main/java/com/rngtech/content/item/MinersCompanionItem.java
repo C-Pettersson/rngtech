@@ -3,6 +3,7 @@ package com.rngtech.content.item;
 import com.rngtech.content.itemfilter.ItemFilterMatcher;
 import com.rngtech.content.menu.MinersCompanionMenu;
 import com.rngtech.content.minerscompanion.MinersCompanionState;
+import com.rngtech.content.recycling.RecyclingData;
 import com.rngtech.content.registry.ModDataComponents;
 import com.rngtech.rpg.MachineNameGenerator;
 import com.rngtech.rpg.MachineStat;
@@ -86,19 +87,24 @@ public class MinersCompanionItem extends Item {
         return effectiveStats(stack).adjustedEnergyCost(BASE_FE_PER_ITEM);
     }
 
+    /** A Companion that still works; a Potential Reactor leaves a stripped one that does nothing. */
+    public static boolean isWorking(ItemStack stack) {
+        return isMinersCompanion(stack) && !RecyclingData.isStripped(stack);
+    }
+
     public static boolean isEnabledAndReady(ItemStack stack) {
         MinersCompanionState state = state(stack);
-        return isMinersCompanion(stack) && state.enabled() && state.hasValidGear();
+        return isWorking(stack) && state.enabled() && state.hasValidGear();
     }
 
     public static boolean isMagnetEnabledAndReady(ItemStack stack) {
         MinersCompanionState state = state(stack);
-        return isMinersCompanion(stack) && state.magnetEnabled() && state.hasValidMagnetGear() && storedEnergy(stack) > 0;
+        return isWorking(stack) && state.magnetEnabled() && state.hasValidMagnetGear() && storedEnergy(stack) > 0;
     }
 
     public static boolean isMiningLampEnabledAndReady(ItemStack stack) {
         MinersCompanionState state = state(stack);
-        return isMinersCompanion(stack) && state.miningLampEnabled() && state.hasValidMiningLampGear() && storedEnergy(stack) > 0;
+        return isWorking(stack) && state.miningLampEnabled() && state.hasValidMiningLampGear() && storedEnergy(stack) > 0;
     }
 
     public static boolean hasActiveMiningLamp(Player player) {
@@ -176,7 +182,7 @@ public class MinersCompanionItem extends Item {
     }
 
     public static IEnergyStorage energyStorage(ItemStack stack) {
-        if (!isMinersCompanion(stack) || !BatteryCellItem.isBatteryCell(state(stack).batteryCell())) {
+        if (!isWorking(stack) || !BatteryCellItem.isBatteryCell(state(stack).batteryCell())) {
             return null;
         }
         return new InstalledCellEnergyStorage(stack);
@@ -203,6 +209,9 @@ public class MinersCompanionItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
+        if (isEmptyHusk(stack)) {
+            return InteractionResultHolder.pass(stack);
+        }
         if (player.isShiftKeyDown()) {
             if (!level.isClientSide) {
                 toggle(stack, player);
@@ -221,6 +230,9 @@ public class MinersCompanionItem extends Item {
         if (player == null) {
             return InteractionResult.PASS;
         }
+        if (isEmptyHusk(context.getItemInHand())) {
+            return InteractionResult.PASS;
+        }
         if (player.isShiftKeyDown()) {
             if (!context.getLevel().isClientSide) {
                 toggle(context.getItemInHand(), player);
@@ -231,6 +243,38 @@ public class MinersCompanionItem extends Item {
             openMenu(serverPlayer, context.getHand());
         }
         return InteractionResult.sidedSuccess(context.getLevel().isClientSide);
+    }
+
+    @Override
+    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+        return slotChanged || !sameIgnoringCellEnergy(oldStack, newStack);
+    }
+
+    @Override
+    public boolean shouldCauseBlockBreakReset(ItemStack oldStack, ItemStack newStack) {
+        return !sameIgnoringCellEnergy(oldStack, newStack);
+    }
+
+    private static boolean sameIgnoringCellEnergy(ItemStack first, ItemStack second) {
+        if (first == second) {
+            return true;
+        }
+        if (!isMinersCompanion(first) || !isMinersCompanion(second)) {
+            return false;
+        }
+        return ItemStack.isSameItemSameComponents(withoutCellEnergy(first), withoutCellEnergy(second));
+    }
+
+    private static ItemStack withoutCellEnergy(ItemStack stack) {
+        MinersCompanionState state = state(stack);
+        if (state.batteryCell().isEmpty()) {
+            return stack;
+        }
+        ItemStack cell = state.batteryCell().copy();
+        cell.remove(ModDataComponents.BATTERY_CELL_ENERGY.get());
+        ItemStack copy = stack.copy();
+        setState(copy, state.withBatteryCell(cell));
+        return copy;
     }
 
     @Override
@@ -252,9 +296,13 @@ public class MinersCompanionItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
         super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
+        boolean stripped = RecyclingData.isStripped(stack);
+        if (stripped) {
+            tooltipComponents.add(Component.translatable("rngtech.tooltip.recycling_stripped").withStyle(ChatFormatting.GRAY));
+        }
         MachineTraitTooltip.appendUnidentified(stack, tooltipComponents);
         MachineTraits traits = traits(stack);
-        if (stack.has(ModDataComponents.MACHINE_TRAITS.get())) {
+        if (stack.has(ModDataComponents.MACHINE_TRAITS.get()) || stripped) {
             MachineTraitTooltip.appendTraitHeader(stack, traits, tooltipComponents, true);
         } else {
             MachineTraitTooltip.appendUnrolledTraitHeader(
@@ -291,10 +339,20 @@ public class MinersCompanionItem extends Item {
             tooltipComponents.add(Component.translatable("rngtech.tooltip.miners_companion.utility_gear").withStyle(ChatFormatting.GRAY));
         }
         MachineTraitTooltip.appendTraitDetails(traits, tooltipComponents, ItemStack.EMPTY, stack);
-        MachineTraitTooltip.appendTraitKeyHints(tooltipComponents);
+        if (!stripped) {
+            MachineTraitTooltip.appendTraitKeyHints(tooltipComponents);
+        }
+    }
+
+    /** A stripped Companion opens only while it still holds Gear to take out. */
+    private static boolean isEmptyHusk(ItemStack stack) {
+        return RecyclingData.isStripped(stack) && !state(stack).hasGear();
     }
 
     private static void toggle(ItemStack stack, Player player) {
+        if (!isWorking(stack)) {
+            return;
+        }
         MinersCompanionState state = state(stack);
         if (!state.hasValidGear()) {
             player.displayClientMessage(Component.translatable("rngtech.miners_companion.block_chew_missing_gear"), true);

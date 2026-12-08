@@ -9,6 +9,7 @@ import com.rngtech.content.item.FluidPumpItem;
 import com.rngtech.content.item.FurnaceChassisBlockItem;
 import com.rngtech.content.item.MachineBlockItem;
 import com.rngtech.content.item.MachinePartItem;
+import com.rngtech.content.item.MinersCompanionItem;
 import com.rngtech.content.item.PotentialReactorBlockItem;
 import com.rngtech.content.item.PotentialReactorPartItem;
 import com.rngtech.content.item.ResonanceCalibratorBlockItem;
@@ -92,6 +93,9 @@ public final class RecyclingData {
 
     private static MachineTraits recyclableTraits(ItemStack stack) {
         if (stack.isEmpty() || isStripped(stack) || !RefinementTargets.canRefine(stack)) {
+            return MachineTraits.EMPTY;
+        }
+        if (MinersCompanionItem.isMinersCompanion(stack) && MinersCompanionItem.state(stack).hasGear()) {
             return MachineTraits.EMPTY;
         }
         return RefinementTargets.storedTraits(stack);

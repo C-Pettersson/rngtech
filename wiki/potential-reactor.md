@@ -44,7 +44,7 @@ A redstone signal pauses the reactor.
 It accepts two kinds of fuel:
 
 - **Salvage fuel**: recycling byproducts listed in the recipe table below. Each has a fixed FE value and needs a minimum Reactor Chamber stage.
-- **Retired gear**: any machine, machine part, or Battery Cell that still has something to pay for: rarity above Normal, at least one rolled prefix or suffix, or unspent Refinement Potential. Unique items are refused, and so are unidentified or already stripped items.
+- **Retired gear**: any machine, machine part, or Battery Cell that still has something to pay for: rarity above Normal, at least one rolled prefix or suffix, or unspent Refinement Potential. Unique items are refused, and so are unidentified or already stripped items. A [Miner's Companion](miners-companion.md) is refused while it holds Gear. Remove its Gear first.
 
 ### Recycling gear
 
@@ -58,7 +58,7 @@ These scales apply to the item's base value. The reactor's own stats then multip
 
 Repeats lose value. The reactor remembers the item types of its last 15 gear burns, and each earlier burn of the same type cuts the next payout by a quarter, down to 10%. Rotate through 16 or more different items to avoid the penalty. Salvage fuel recipes are not affected. The four bars beside the output icon on the Processing tab show the payout for the gear in the input slot; hover them for the percentage and the list of recent burns. With Jade, the reactor also shows the payout when you look at it. The memory stays with the reactor when you break and place it again.
 
-The output is a single **stripped** copy of the item you burned. A stripped item cannot be placed, installed, refined, or charged, but the [Component Recycler](component-recycler.md) still recognizes it. A typical chain is:
+The output is a single **stripped** copy of the item you burned. A stripped item cannot be placed, installed, used, refined, or charged, but the [Component Recycler](component-recycler.md) still recognizes it. A typical chain is:
 
 ```text
 Chest → Potential Reactor → Component Recycler → storage

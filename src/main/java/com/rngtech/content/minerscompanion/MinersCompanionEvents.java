@@ -117,12 +117,12 @@ public final class MinersCompanionEvents {
     private static List<ItemStack> companionStacks(Player player) {
         List<ItemStack> companions = new ArrayList<>();
         for (ItemStack stack : player.getInventory().items) {
-            if (MinersCompanionItem.isMinersCompanion(stack)) {
+            if (MinersCompanionItem.isWorking(stack)) {
                 companions.add(stack);
             }
         }
         ItemStack offhand = player.getOffhandItem();
-        if (MinersCompanionItem.isMinersCompanion(offhand)) {
+        if (MinersCompanionItem.isWorking(offhand)) {
             companions.add(offhand);
         }
         return companions;
